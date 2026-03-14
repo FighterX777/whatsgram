@@ -2,11 +2,16 @@ const { Client, LocalAuth } = require('whatsapp-web.js');
 const TelegramBot = require('node-telegram-bot-api');
 const qrcode = require('qrcode-terminal');
 const express = require('express');
-const config = require('./config.json');
+const fs = require('fs');
+
+let config = {};
+if (fs.existsSync('./config.json')) {
+    config = require('./config.json');
+}
 
 const telegramBotToken = process.env.TELEGRAM_BOT_TOKEN || config.telegramBotToken;
 const telegramGroupId = process.env.TELEGRAM_GROUP_ID || config.telegramGroupId;
-const allowedContacts = process.env.ALLOWED_CONTACTS ? process.env.ALLOWED_CONTACTS.split(',') : config.allowedContacts;
+const allowedContacts = process.env.ALLOWED_CONTACTS ? process.env.ALLOWED_CONTACTS.split(',') : (config.allowedContacts || []);
 
 const app = express();
 const PORT = process.env.PORT || 3000;
