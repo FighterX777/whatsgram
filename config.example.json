@@ -1,0 +1,5 @@
+{
+  "telegramBotToken": "YOUR_TELEGRAM_BOT_TOKEN",
+  "telegramGroupId": "YOUR_TELEGRAM_GROUP_ID",
+  "allowedContacts": ["919876543210"]
+}
